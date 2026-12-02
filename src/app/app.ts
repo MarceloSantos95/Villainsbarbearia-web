@@ -1,12 +1,29 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterOutlet, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  standalone: true,
+  imports: [RouterOutlet, RouterLink],
+  template: `
+    <nav class="app-nav">
+      <div class="app-nav-inner">
+        <a routerLink="/" class="app-brand">Villains Barbearia</a>
+        <div class="app-links">
+          <a routerLink="/" class="app-link app-cta">Início</a>
+          <a routerLink="/marcacoes" class="app-link app-cta">Ver Marcações</a>
+          <a routerLink="/nova-marcacao" class="app-link app-cta">Nova Marcação</a>
+        </div>
+      </div>
+    </nav>
+    <main class="app-main">
+      <router-outlet></router-outlet>
+    </main>
+  `,
+  styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('barbearia-web');
+export class AppComponent {
+  title = 'barbearia-web';
 }
+
+export { AppComponent as App };

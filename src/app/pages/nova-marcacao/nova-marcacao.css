@@ -1,0 +1,246 @@
+.agendamento-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #121212;
+  color: #ffffff;
+  border-radius: 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  min-height: 400px;
+}
+
+.agendamento-container.has-sticky-bar {
+  padding-bottom: 5.5rem;
+}
+
+.header-step {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.btn-voltar {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.step-indicator {
+  color: #888;
+  font-size: 0.875rem;
+}
+
+.step-content h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #aaa;
+  margin-bottom: 1.5rem;
+}
+
+.cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  max-height: 450px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.card-item {
+  background-color: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  padding: 1.25rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.card-item:hover {
+  background-color: #2a2a2a;
+}
+
+.card-item.selected {
+  border-color: #d4d4d8;
+  background-color: #242429;
+}
+
+.card-info h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.price {
+  color: #e5e7eb !important;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+.subtext {
+  color: #a1a1aa;
+  font-size: 0.85rem;
+}
+
+.arrow {
+  font-size: 1.5rem;
+  color: #666;
+}
+
+.servico-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: #e5e7eb;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.date-picker-box {
+  margin-bottom: 1.5rem;
+}
+
+.custom-input {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  color: white;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+  box-sizing: border-box;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 0.75rem;
+}
+
+.time-btn {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  color: white;
+  padding: 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.time-btn:hover {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.summary-card {
+  background-color: #1e1e1e;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid #333;
+  margin: 1rem 0;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e5e7eb 0%, #9ca3af 50%, #d1d5db 100%);
+  color: #111827;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 4px 14px rgba(209, 213, 219, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sticky-summary-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  background: rgba(18, 18, 22, 0.96);
+  border-top: 1px solid #2c2c34;
+  backdrop-filter: blur(8px);
+}
+
+.sticky-summary-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sticky-count {
+  font-size: 0.85rem;
+  color: #a1a1aa;
+}
+
+.sticky-total {
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.btn-avancar-sticky {
+  padding: 0.65rem 1.35rem;
+  border-radius: 10px;
+  border: 1px solid #d4d4d8;
+  background: linear-gradient(135deg, #e5e7eb 0%, #9ca3af 50%, #d1d5db 100%);
+  color: #111827;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-avancar-sticky:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.alert {
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.alert-success { background-color: #065f46; color: #a7f3d0; }
+.alert-danger { background-color: #991b1b; color: #fecaca; }

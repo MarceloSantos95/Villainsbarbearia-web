@@ -1,0 +1,49 @@
+<div class="marcacoes-container">
+  <h2>Lista de Marcações</h2>
+
+  <div *ngIf="erro" class="erro-msg">{{ erro }}</div>
+
+  <div class="table-responsive">
+    <table class="marcacoes-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cliente</th>
+          <th>Barbeiro</th>
+          <th>Serviço</th>
+          <th>Data e Hora</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of marcacoes">
+          <td data-label="ID">{{ m.id }}</td>
+          <td data-label="Cliente">{{ m.cliente?.nome }}</td>
+          <td data-label="Barbeiro">{{ m.barbeiro?.nome }}</td>
+          <td data-label="Serviço">{{ m.servico?.nome }}</td>
+          <td data-label="Data e Hora">{{ m.dataHoraInicio | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td
+            data-label="Status"
+            class="status-cell"
+            [style.color]="m.status === 'CANCELADO' ? '#ef4444' : '#22c55e'"
+          >
+            {{ m.status }}
+          </td>
+          <td data-label="Ações" class="acoes-cell" [class.sem-acao]="m.status === 'CANCELADO'">
+            <button
+              *ngIf="m.status !== 'CANCELADO'"
+              (click)="cancelar(m.id)"
+              class="btn-cancelar"
+            >
+              Cancelar
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="marcacoes.length === 0">
+          <td colspan="7" class="empty-row">Nenhuma marcação encontrada.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

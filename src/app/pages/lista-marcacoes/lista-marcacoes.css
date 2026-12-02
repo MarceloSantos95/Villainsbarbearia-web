@@ -1,0 +1,132 @@
+.marcacoes-container {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 12px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.erro-msg {
+  color: red;
+  margin-bottom: 1rem;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 1rem;
+}
+
+.marcacoes-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #d1d5db;
+}
+
+.marcacoes-table thead tr {
+  background-color: #f2f2f2;
+  text-align: left;
+}
+
+.marcacoes-table th,
+.marcacoes-table td {
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  vertical-align: middle;
+}
+
+.status-cell {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.btn-cancelar {
+  background-color: #d9534f;
+  color: #ffffff;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.empty-row {
+  text-align: center;
+  padding: 20px;
+}
+
+/* Ajustes para ecrãs mobile: transforma cada linha num cartão */
+@media (max-width: 650px) {
+  .marcacoes-container {
+    padding: 0 12px;
+  }
+
+  .marcacoes-table,
+  .marcacoes-table thead,
+  .marcacoes-table tbody,
+  .marcacoes-table th,
+  .marcacoes-table td,
+  .marcacoes-table tr {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .marcacoes-table {
+    border: none;
+  }
+
+  .marcacoes-table thead {
+    display: none;
+  }
+
+  .marcacoes-table tbody tr {
+    background-color: #18181b;
+    color: #f4f4f5;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .marcacoes-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    border-bottom: 1px solid #27272a;
+    padding: 7px 0;
+    font-size: 0.85rem;
+    text-align: right;
+  }
+
+  .marcacoes-table td:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+
+  .marcacoes-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #a1a1aa;
+    text-align: left;
+    margin-right: 12px;
+  }
+
+  .status-cell {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .btn-cancelar {
+    padding: 6px 14px;
+    font-size: 0.82rem;
+  }
+
+  .marcacoes-table td.sem-acao {
+    display: none;
+  }
+}

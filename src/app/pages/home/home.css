@@ -1,0 +1,422 @@
+.home-container {
+  background-color: #121212;
+  color: #ffffff;
+  min-height: calc(100vh - 60px);
+  padding-bottom: 3rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Banner Principal */
+.hero-banner {
+  background: linear-gradient(135deg, #1f1f1f 0%, #0a0a0a 100%);
+  padding: 3rem 2rem;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.hero-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.hero-titles h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: #ffffff;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero-logo {
+  height: 110px;        /* Aumenta bem o tamanho vertical */
+  width: auto;          /* Mantém a proporção correta do retângulo */
+  object-fit: contain;
+  border-radius: 8px;   /* Cantos ligeiramente arredondados e elegantes */
+  background-color: #ffffff; /* Fundo branco para destacar o logótipo preto */
+  padding: 8px;         /* Espaçamento interno à volta do logótipo */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.tagline {
+  color: #b0b0b0;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.btn-marcar {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 120px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e5e7eb 0%, #9ca3af 50%, #d1d5db 100%);
+  color: #111827;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-marcar:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 4px 14px rgba(209, 213, 219, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Abas de Navegação */
+.tabs-navigation {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 0 2rem;
+  display: flex;
+  gap: 2rem;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.tabs-navigation button {
+  background: transparent;
+  border: none;
+  color: #888;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding-bottom: 0.75rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.tabs-navigation button.active {
+  color: #ffffff;
+}
+
+.tabs-navigation button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #ffffff;
+}
+
+/* Conteúdo */
+.tab-content {
+  max-width: 1100px;
+  margin: 2rem auto 0 auto;
+  padding: 0 2rem;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+/* Grelha de Barbeiros (Estilo Circular) */
+.barbeiros-grid {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.barbeiro-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.barbeiro-card:hover {
+  transform: translateY(-4px); /* Efeito visual subtil de elevação ao passar o rato */
+}
+
+.avatar-wrapper {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #2a2a2a;
+}
+
+.barbeiro-foto-quadrada {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%; /* Mantém o rosto centrado e evita cortar o topo da cabeça */
+}
+
+.barbeiro-nome {
+  font-size: 0.95rem;
+  color: #e5e5e5;
+  font-weight: 500;
+}
+
+/* Efeito de foco nos cartões dos barbeiros */
+.barbeiro-card:hover .avatar-wrapper {
+  border-color: #2563eb;
+}
+
+/* Grelha de Serviços em Destaque na Home (lado a lado + setas) */
+.servicos-carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.servicos-home-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 0.85rem;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.servicos-home-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.servico-home-card {
+  flex: 0 0 175px;
+  scroll-snap-align: start;
+  background: linear-gradient(160deg, #1b1b1f 0%, #141417 100%);
+  border: 1px solid #2c2c32;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.servico-home-card:hover {
+  border-color: #9ca3af;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.servico-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.servico-nome {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.servico-duracao {
+  font-size: 0.82rem;
+  color: #a1a1aa;
+}
+
+.servico-preco {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.6rem;
+  font-weight: 700;
+  color: #e5e7eb;
+}
+
+.btn-reservar-mini {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e5e7eb 0%, #9ca3af 50%, #d1d5db 100%);
+  color: #111827;
+  border: 1px solid #cbd5e1;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-reservar-mini:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background: linear-gradient(135deg, #f4f4f5 0%, #9ca3af 100%);
+  color: #111827;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.carousel-arrow:hover {
+  filter: brightness(1.08);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.carousel-arrow.left {
+  left: -12px;
+}
+
+.carousel-arrow.right {
+  right: -12px;
+}
+
+@media (max-width: 520px) {
+  .servico-home-card {
+    flex: 0 0 calc(50% - 6px);
+    min-width: 145px;
+    padding: 0.85rem;
+  }
+}
+
+@media (min-width: 720px) {
+  .servicos-home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    overflow-x: visible;
+  }
+
+  .servico-home-card {
+    flex: initial;
+  }
+
+  .carousel-arrow {
+    display: none;
+  }
+}
+
+/* Estilização da Aba Sobre */
+.sobre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.sobre-card {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: #e4e4e7;
+}
+
+.sobre-card h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  color: #ffffff;
+  border-bottom: 1px solid #27272a;
+  padding-bottom: 0.75rem;
+}
+
+.sobre-descricao {
+  color: #a1a1aa;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.info-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.95rem;
+}
+
+.info-label {
+  color: #a1a1aa;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.horario-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.horario-lista li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed #27272a;
+}
+
+.horario-lista li:last-child {
+  border-bottom: none;
+}
+
+.fechado {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+/* Responsividade para Telemóveis */
+@media (max-width: 640px) {
+  .hero-banner {
+    padding: 2rem 1rem;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-brand {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .btn-marcar {
+    width: 100%;
+  }
+
+  .barbeiros-grid {
+    justify-content: center;
+  }
+}

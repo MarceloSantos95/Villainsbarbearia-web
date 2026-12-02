@@ -1,0 +1,141 @@
+<div class="agendamento-container" [class.has-sticky-bar]="etapa === 1 && servicosSelecionados.length > 0">
+
+  <!-- Cabeçalho com botão de Voltar -->
+  <div class="header-step">
+    <button type="button" *ngIf="etapa > 1" class="btn-voltar" (click)="voltarEtapa()">← Voltar</button>
+    <span class="step-indicator">Passo {{ etapa }} de 4</span>
+  </div>
+
+  <div *ngIf="mensagemSucesso" class="alert alert-success">{{ mensagemSucesso }}</div>
+  <div *ngIf="mensagemErro" class="alert alert-danger">{{ mensagemErro }}</div>
+
+  <!-- PASSO 1: ESCOLHER SERVIÇO(S) -->
+  <div *ngIf="etapa === 1" class="step-content">
+    <h2>Escolha o que reservar</h2>
+    <p class="subtitle">Selecione um ou mais serviços pretendidos</p>
+
+    <div class="cards-grid">
+      <div
+        *ngFor="let s of servicos"
+        class="card-item servico-selectable"
+        [class.selected]="estaSelecionado(s)"
+        (click)="toggleServico(s)"
+      >
+        <div class="card-info">
+          <h3>{{ s.nome }}</h3>
+          <span class="subtext" *ngIf="s.duracaoMinutos">{{ s.duracaoMinutos }} min</span>
+          <span class="price">{{ s.preco | currency:'BRL':'symbol':'1.2-2' }}</span>
+        </div>
+
+        <input
+          type="checkbox"
+          class="servico-checkbox"
+          [checked]="estaSelecionado(s)"
+          (click)="toggleServico(s, $event)"
+          [attr.aria-label]="'Selecionar ' + s.nome"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSO 2: ESCOLHER BARBEIRO -->
+  <div *ngIf="etapa === 2" class="step-content">
+    <h2>Escolher colaborador</h2>
+    <p class="subtitle">Quem prefere que faça o seu serviço?</p>
+
+    <div class="cards-grid">
+      <div class="card-item" (click)="selecionarBarbeiro(null)">
+        <div class="card-info">
+          <h3>Qualquer colaborador</h3>
+          <span class="subtext">O primeiro disponível</span>
+        </div>
+        <span class="arrow">›</span>
+      </div>
+
+      <div *ngFor="let b of barbeiros" class="card-item" (click)="selecionarBarbeiro(b)">
+        <div class="card-info">
+          <h3>{{ b.nome }}</h3>
+        </div>
+        <span class="arrow">›</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSO 3: ESCOLHER DATA E HORA -->
+  <div *ngIf="etapa === 3" class="step-content">
+    <h2>Quando?</h2>
+    <p class="subtitle">Selecione a data e o horário disponível ({{ duracaoTotalMinutos }} min)</p>
+
+    <div class="date-picker-box">
+      <label for="data">Data:</label>
+      <input
+        type="date"
+        id="data"
+        [(ngModel)]="dataSelecionada"
+        (change)="atualizarHorariosPorData()"
+        class="custom-input"
+      />
+    </div>
+
+    <p *ngIf="horariosDisponiveis.length === 0" class="alert alert-danger" style="margin-top: 1rem;">
+      A barbearia está fechada ao domingo. Escolha outro dia.
+    </p>
+
+    <div class="time-grid" *ngIf="horariosDisponiveis.length > 0">
+      <button *ngFor="let hora of horariosDisponiveis" type="button" class="time-btn" (click)="selecionarHorario(hora)">
+        {{ hora }}
+      </button>
+    </div>
+  </div>
+
+  <!-- PASSO 4: RESUMO E CONFIRMAÇÃO -->
+  <div *ngIf="etapa === 4" class="step-content">
+    <h2>Confirmar Agendamento</h2>
+    <p class="subtitle">Reveja os detalhes da sua marcação</p>
+
+    <div class="summary-card">
+      <div class="summary-row">
+        <span>{{ servicosSelecionados.length > 1 ? 'Serviços:' : 'Serviço:' }}</span>
+        <strong>
+          {{ nomesServicosSelecionados }}
+          ({{ duracaoTotalMinutos }} min • {{ precoTotal | currency:'BRL':'symbol':'1.2-2' }})
+        </strong>
+      </div>
+      <div class="summary-row">
+        <span>Barbeiro:</span>
+        <strong>{{ barbeiroSelecionado ? barbeiroSelecionado.nome : 'Qualquer colaborador' }}</strong>
+      </div>
+      <div class="summary-row">
+        <span>Data e Hora:</span>
+        <strong>{{ dataSelecionada }} às {{ horaSelecionada }}</strong>
+      </div>
+
+      <hr class="divider">
+
+      <div class="summary-row">
+        <label for="clienteSelect">Cliente:</label>
+        <select id="clienteSelect" [(ngModel)]="clienteId" class="custom-input">
+          <option *ngFor="let c of clientes" [ngValue]="c.id">{{ c.nome }}</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" class="btn-primary" [disabled]="aGuardar" (click)="confirmarAgendamento()">
+      {{ aGuardar ? 'A confirmar...' : 'Confirmar Reserva' }}
+    </button>
+  </div>
+
+  <!-- RODAPÉ FIXO NO PASSO 1 QUANDO HÁ SERVIÇOS SELECIONADOS -->
+  <div class="sticky-summary-bar" *ngIf="etapa === 1 && servicosSelecionados.length > 0">
+    <div class="sticky-summary-info">
+      <span class="sticky-count">
+        {{ servicosSelecionados.length }} {{ servicosSelecionados.length === 1 ? 'serviço' : 'serviços' }}
+      </span>
+      <strong class="sticky-total">{{ precoTotal | currency:'BRL':'symbol':'1.2-2' }}</strong>
+    </div>
+    <button type="button" class="btn-avancar-sticky" (click)="avancarDeServicos()">
+      Avançar ›
+    </button>
+  </div>
+
+</div>
