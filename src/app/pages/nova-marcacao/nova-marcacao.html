@@ -88,25 +88,35 @@
     </div>
   </div>
 
-  <!-- PASSO 4: RESUMO E CONFIRMAÇÃO -->
+<!-- PASSO 4: RESUMO E CONFIRMAÇÃO -->
   <div *ngIf="etapa === 4" class="step-content">
     <h2>Confirmar Agendamento</h2>
-    <p class="subtitle">Reveja os detalhes da sua marcação</p>
+    <p class="subtitle">Revise os detalhes do seu agendamento</p>
 
     <div class="summary-card">
-      <div class="summary-row">
+      <div class="summary-row" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
         <span>{{ servicosSelecionados.length > 1 ? 'Serviços:' : 'Serviço:' }}</span>
-        <strong>
-          {{ nomesServicosSelecionados }}
-          ({{ duracaoTotalMinutos }} min • {{ precoTotal | currency:'BRL':'symbol':'1.2-2' }})
-        </strong>
+        <div style="width: 100%; display: flex; flex-direction: column; gap: 0.35rem;">
+          <div
+            *ngFor="let item of servicosDetalhados"
+            style="display: flex; justify-content: space-between; align-items: center; width: 100%;"
+          >
+            <strong>{{ item.servico.nome }} ({{ item.duracao }} min)</strong>
+            <span>{{ item.inicio }} – {{ item.fim }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <span>Duração e Total:</span>
+        <strong>{{ duracaoTotalMinutos }} min • {{ precoTotal | currency:'BRL':'symbol':'1.2-2' }}</strong>
       </div>
       <div class="summary-row">
         <span>Barbeiro:</span>
         <strong>{{ barbeiroSelecionado ? barbeiroSelecionado.nome : 'Qualquer colaborador' }}</strong>
       </div>
       <div class="summary-row">
-        <span>Data e Hora:</span>
+        <span>Data e Início:</span>
         <strong>{{ dataSelecionada }} às {{ horaSelecionada }}</strong>
       </div>
 
@@ -121,7 +131,7 @@
     </div>
 
     <button type="button" class="btn-primary" [disabled]="aGuardar" (click)="confirmarAgendamento()">
-      {{ aGuardar ? 'A confirmar...' : 'Confirmar Reserva' }}
+      {{ aGuardar ? 'Confirmando...' : 'Confirmar Reserva' }}
     </button>
   </div>
 

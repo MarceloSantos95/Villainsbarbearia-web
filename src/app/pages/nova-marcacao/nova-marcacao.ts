@@ -5,6 +5,13 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { concatMap, from, toArray } from 'rxjs';
 import { BarbeariaService, Barbeiro, Cliente, Marcacao, Servico } from '../../services/barbearia';
 
+export interface ServicoAgendadoDetalhe {
+  servico: Servico;
+  inicio: string;
+  fim: string;
+  duracao: number;
+}
+
 @Component({
   selector: 'app-nova-marcacao',
   standalone: true,
@@ -196,6 +203,29 @@ export class NovaMarcacaoComponent implements OnInit {
   get nomesServicosSelecionados(): string {
     return this.servicosSelecionados.map(s => s.nome).join(' + ');
   }
+
+  get servicosDetalhados(): ServicoAgendadoDetalhe[] {
+  if (!this.horaSelecionada || this.servicosSelecionados.length === 0) {
+    return [];
+  }
+
+  const [hInicio, mInicio] = this.horaSelecionada.split(':').map(Number);
+  let minutoAtual = hInicio * 60 + mInicio;
+
+  return this.servicosSelecionados.map(servico => {
+    const duracao = Number(servico.duracaoMinutos || 30);
+    const inicioMin = minutoAtual;
+    const fimMin = minutoAtual + duracao;
+    minutoAtual = fimMin;
+
+    return {
+      servico,
+      inicio: this.formatarHora(inicioMin).slice(0, 5),
+      fim: this.formatarHora(fimMin).slice(0, 5),
+      duracao
+    };
+  });
+}
 
   avancarDeServicos(): void {
     this.mensagemErro = '';
