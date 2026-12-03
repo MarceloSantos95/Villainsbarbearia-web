@@ -241,7 +241,7 @@ export class NovaMarcacaoComponent implements OnInit {
     }
   }
 
-  selecionarBarbeiro(barbeiro: Barbeiro | null): void {
+  selecionarBarbeiro(barbeiro: Barbeiro): void {
     this.barbeiroSelecionado = barbeiro;
     this.etapa = 3;
     this.atualizarHorariosPorData();
@@ -278,6 +278,10 @@ export class NovaMarcacaoComponent implements OnInit {
     this.mensagemErro = '';
     if (this.servicosSelecionados.length === 0) {
       this.mensagemErro = 'Por favor, selecione pelo menos um serviço.';
+      return;
+    }
+    if (!this.barbeiroSelecionado) {
+      this.mensagemErro = 'Por favor, selecione um barbeiro.';
       return;
     }
     if (!this.dataSelecionada || !this.horaSelecionada) {

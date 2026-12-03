@@ -44,14 +44,6 @@
     <p class="subtitle">Quem prefere que faça o seu serviço?</p>
 
     <div class="cards-grid">
-      <div class="card-item" (click)="selecionarBarbeiro(null)">
-        <div class="card-info">
-          <h3>Qualquer colaborador</h3>
-          <span class="subtext">O primeiro disponível</span>
-        </div>
-        <span class="arrow">›</span>
-      </div>
-
       <div *ngFor="let b of barbeiros" class="card-item" (click)="selecionarBarbeiro(b)">
         <div class="card-info">
           <h3>{{ b.nome }}</h3>
