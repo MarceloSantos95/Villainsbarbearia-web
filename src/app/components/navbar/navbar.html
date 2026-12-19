@@ -3,9 +3,24 @@
     <a routerLink="/" class="brand">Villains Barbearia</a>
 
     <nav class="nav-links" aria-label="Navegação principal">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Início</a>
-      <a routerLink="/marcacoes" routerLinkActive="active">Ver Marcações</a>
-      <a routerLink="/nova-marcacao" routerLinkActive="active" class="nav-cta">+ Nova Marcação</a>
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-cta"
+      >
+        Início
+      </a>
+
+      @if (isLoggedIn) {
+        <a routerLink="/marcacoes" routerLinkActive="active" class="nav-cta">
+          Ver Marcações
+        </a>
+      }
+
+      <a routerLink="/nova-marcacao" routerLinkActive="active" class="nav-cta">
+        Nova Marcação
+      </a>
     </nav>
   </div>
 </header>
